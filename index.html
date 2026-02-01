@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8cdda, #fbd3e9);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: #fff;
+      width: 420px;
+      padding: 30px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .icon {
+      font-size: 60px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .heart {
+      position: absolute;
+      right: -10px;
+      top: -10px;
+      font-size: 20px;
+    }
+
+    h2 {
+      margin: 20px 0;
+      font-weight: 600;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      height: 60px;
+    }
+
+    #yesBtn {
+      background: #ff4d79;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-right: 15px;
+    }
+
+    #noBtn {
+      background: #f0f0f0;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      position: absolute;
+    }
+
+    #yesBtn:hover {
+      background: #ff2f63;
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 13px;
+      color: gray;
+    }
+
+    .gif-container {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .gif-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="icon">
+      🐱
+      <span class="heart">❤️</span>
+    </div>
+    <h1>Mansi Sharma</h1>
+    <h2>will you be my valentine?</h2>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <p class="hint">"No" seems a bit shy 😅</p>
+
+    <div class="gif-container" id="gifBox">
+      <h3>Yayyy! You said YES 💖</h3>
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHBjZmhxcmxia3pibjVtdzFqenRjZjBrd2Nmb2QzNzA5NXdjZ2t1cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pAHAgWYYjWIE9DNLcC/giphy.gif" alt="Love GIF">
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const gifBox = document.getElementById("gifBox");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 250;
+      const y = Math.random() * 40;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      gifBox.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
